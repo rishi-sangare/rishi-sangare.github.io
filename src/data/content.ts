@@ -3,7 +3,7 @@
 export const person = {
   name: "Rishi Sangare",
   role: "AI / LLM Engineer",
-  line: "20 months shipping LLM products to recruiters in Japan and the UK, and measuring whether they actually work.",
+  line: "I ship LLM products to recruiters in Japan and the UK, and measure whether they actually work.",
   location: "Mumbai, India · works US hours",
   email: "sangarerishi@gmail.com",
   github: "https://github.com/rishi-sangare",

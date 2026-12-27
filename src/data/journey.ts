@@ -34,15 +34,15 @@ export const chapters: Chapter[] = [
     st: "tokenize · messy input becomes clean units: your words here, an 18 GB CRM at work",
   },
   {
-    name: "embed", L: 6, ans: "Rishi is an engineer who builds search with LLMs", focus: "search", feature: "tamago",
+    name: "embed", L: 6, ans: "Rishi is an engineer who builds search with LLMs", focus: "search", feature: "matching",
     c: [["search", .33], ["agents", .18], ["apps", .15], ["models", .09]],
-    ev: [{ t: "recall@10 0.19 → 0.57", slug: "tamago" }, { t: "Japanese hits@10 2.2 → 6.6", slug: "tamago" }, { t: "Elasticsearch + kuromoji", slug: "tamago" }],
+    ev: [{ t: "recall@10 0.19 → 0.57", slug: "matching" }, { t: "Japanese hits@10 2.2 → 6.6", slug: "matching" }, { t: "Elasticsearch + kuromoji", slug: "matching" }],
     st: "embed · meaning becomes position; your question lands beside my work",
   },
   {
-    name: "attend", L: 9, ans: "Rishi builds LLM systems that remember context", focus: "context", feature: "tamago",
+    name: "attend", L: 9, ans: "Rishi builds LLM systems that remember context", focus: "context", feature: "matching",
     c: [["context", .37], ["users", .16], ["state", .14], ["rules", .05]],
-    ev: [{ t: "85% → 0% broken clarifying questions", slug: "tamago" }, { t: "English in Japanese 16/16 → 0/16", slug: "tamago" }, { t: "idempotent sessions · HMAC webhooks", slug: "tamago" }],
+    ev: [{ t: "85% → 0% broken clarifying questions", slug: "matching" }, { t: "English in Japanese 16/16 → 0/16", slug: "matching" }, { t: "idempotent sessions · HMAC webhooks", slug: "matching" }],
     st: "attend · the last token pulls on what it reads (real GPT-2 weights for the preset question)",
   },
   {
@@ -60,7 +60,7 @@ export const chapters: Chapter[] = [
 ];
 
 export const PROJECT_ANCHORS: [string, string, [number, number, number]][] = [
-  ["Tamago matching", "tamago", [-2.6, .9, -.4]], ["RefineCV", "refinecv", [2.5, 1.2, .2]], ["Recruiter Copilot", "recruiter-copilot", [2.7, -.8, -.3]],
+  ["Candidate matching", "matching", [-2.6, .9, -.4]], ["RefineCV", "refinecv", [2.5, 1.2, .2]], ["Recruiter Copilot", "recruiter-copilot", [2.7, -.8, -.3]],
   ["CRM migration", "crm-migration", [-2.5, -1.0, .5]], ["Mitwa DPO", "mitwa", [-.6, 2.0, -1.2]], ["Evals", "evals", [.9, 2.1, -1.0]],
   ["Content Studio", "studio", [-.2, -2.0, .8]],
 ];
