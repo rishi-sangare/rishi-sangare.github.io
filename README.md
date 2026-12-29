@@ -1,18 +1,21 @@
 # Forward Pass
 
-My portfolio, built as one LLM forward pass that ends in a person. Ask it a question: one GPU dot cloud carries
-it through GPT-2's real tokenizer, a meaning space beside my projects, real GPT-2 attention and the twelve layers,
-and finally into my portrait, while the answer line sharpens layer by layer into who I am.
+My portfolio. A question goes through GPT-2, drawn as 9,000 blocks from its real attention weights. Then the same blocks
+become my own test results, my projects and my portrait.
 
 **Live:** https://rishi-sangare.github.io
 
-- `src/journey/engine.ts`: the home page engine (one scroll clock, six-stage morph shader, cursor push, labels)
-- `src/journey/sound.ts`: generated Web Audio sound, off by default
-- `src/data/projects.ts`: every project and number, used by the journey, case studies, Work page and CV
-- `src/data/journey.ts`: the chapters, plus the real GPT-2 attention and residual norms for the preset question
-- `public/poses/*.txt`: the portrait as dot positions (base64), made by `scripts/portrait.py` from photos
-- `scripts/export.py`: exports GPT-2 attention, residual norms and logits
-- Stack: Next.js 16 (static export), three.js, gpt-tokenizer, GitHub Pages
+- `src/story/blocks.ts`: the block shader. Every scene is a layout of the same blocks, kept in a texture
+- `src/story/layouts.ts`: what each scene looks like, drawn from `src/story/data`
+- `src/story/home.ts`, `road.ts`, `figure.ts`: the home page, the month-by-month road on the Work page, the small pictures
+- `src/story/runtime.ts`: one scroll clock for blocks, camera, text and sound
+- `src/story/sound.ts`: sound made in the browser, off by default
+- `src/data`: the words and numbers. The CV page has its own list
+- `public/stills`: pictures for devices without WebGL2, made by `scripts/stills.mjs`
+- `scripts/export.py`: exports GPT-2 attention
+- Stack: Next.js 16 (static export), three.js, GitHub Pages
+
+What is real and what is only a picture: [how this site works](https://rishi-sangare.github.io/colophon/).
 
 ```bash
 npm i && npm run dev        # http://localhost:3000

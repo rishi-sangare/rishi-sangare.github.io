@@ -1,5 +1,5 @@
 // Generated sound: off until the visitor turns it on. Every level change is ramped, never stepped.
-// Tokens tick at a pitch from their id, a drone rises a step per chapter, scroll speed drives "air",
+// Tokens tick at a pitch from their id, a drone moves a step per scene, scroll speed drives "air",
 // attention plays a chord weighted by the real attention, and the final answer resolves.
 //
 // Two profiles. "full" is tuned for speakers with real bass (MacBooks, headphones): a pure sine drone at 55 Hz.
@@ -11,8 +11,9 @@
 type Profile = "full" | "small";
 const PENT = [0, 2, 4, 7, 9];
 const pitch = (id: number) => 220 * Math.pow(2, (PENT[id % 5] + 12 * (Math.floor(id / 5) % 2)) / 12);
-const STEPS = [0, 0, 3, 5, 7, 12];
-const STEPS_SMALL = [0, 0, 2, 3, 5, 7];
+// one step per scene: up through the model, back down for the work, home at the end
+const STEPS = [0, 0, 3, 5, 7, 5, 3, 7, 10, 12, 10, 7, 12];
+const STEPS_SMALL = [0, 0, 2, 3, 5, 3, 2, 3, 5, 7, 5, 3, 7];
 
 function pickProfile(): Profile {
   const q = new URLSearchParams(location.search).get("audio");

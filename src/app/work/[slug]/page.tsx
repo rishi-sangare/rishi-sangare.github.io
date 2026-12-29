@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { CaseStudy } from "@/components/v2/CaseStudy";
-import { bySlug, person, projects } from "@/data/projects";
+import { CaseStudy } from "@/components/site/CaseStudy";
+import { SiteHeader } from "@/components/site/SiteHeader";
+import { bySlug, projects } from "@/data/projects";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -16,17 +17,14 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 export default async function CasePage({ params }: { params: Promise<{ slug: string }> }) {
   const p = bySlug((await params).slug);
   if (!p) notFound();
-  const i = projects.indexOf(p), next = projects[(i + 1) % projects.length];
+  const next = projects[(projects.indexOf(p) + 1) % projects.length];
   return (
-    <main className="pg">
-      <div className="pg-top">
-        <a href="/">← {person.name}</a>
-        <nav><a href="/work/">all work</a><a href="/cv/">CV</a><a href={`mailto:${person.email}`}>email</a></nav>
-      </div>
-      <div className="pg-case">
+    <>
+      <SiteHeader current="/work/" />
+      <main className="pg">
         <CaseStudy p={p} />
-        <a className="pg-next" href={`/work/${next.slug}/`}><span>next</span>{next.title} →</a>
-      </div>
-    </main>
+        <a className="pg-next" href={`/work/${next.slug}/`}><span>Next project</span>{next.title}</a>
+      </main>
+    </>
   );
 }

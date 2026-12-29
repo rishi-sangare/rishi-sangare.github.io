@@ -1,41 +1,32 @@
 import type { Metadata } from "next";
+import { SiteHeader } from "@/components/site/SiteHeader";
 
 export const metadata: Metadata = {
-  title: "How Forward Pass was built",
-  description: "How Rishi Sangare's portfolio works: a GPU dot cloud, GPT-2's real tokenizer and attention, a dot portrait from photos, and generated sound.",
+  title: "How this site works · Rishi Sangare",
+  description: "What the blocks mean, where the numbers come from, and what is only a picture.",
 };
 
 const rows: [string, string][] = [
-  ["The dot cloud", "One three.js Points object with a custom shader. Every dot carries six target positions (your question, its tokens, meaning space, attention, the twelve layers, the portrait) and eases between them with its own small delay, so shapes melt instead of snapping."],
-  ["Tokenizer", "GPT-2's real byte-pair encoding (r50k), running in your browser. The ids you see are the ones GPT-2 would use, including for any question you type."],
-  ["Attention and layers", "Exported from GPT-2 small (124M) with PyTorch for the preset question: the attention threads use layer 12's real weights for \"?\", and the twelve rings are sized by the real residual-stream norm at each layer."],
-  ["The answer line", "Written in the style of a logit lens (reading a model's guess at each layer). The guesses are mine; the evidence under them is real."],
-  ["The portrait", "From two photos: the person cut out with a segmentation model, depth estimated with Depth Anything V2, then stippled by brightness and edges so the glasses and curls survive. The photos themselves are not on the site, only the dot positions."],
-  ["Motion", "One clock: scroll feeds a single damped progress value, and everything (dots, camera, text, sound) is computed from it, so nothing lags behind anything else. The cursor pushes dots aside along a short trail."],
-  ["Sound", "Generated live with the Web Audio API, off until you turn it on: each token's pitch comes from its id, a drone rises a step per layer, scroll speed drives the air, and the answer resolves on a chord."],
-  ["Framework and hosting", "Next.js static export on GitHub Pages. No server: everything runs on your device. Reduced-motion settings get the same story without the motion."],
-  ["How it was made", "Designed and built with Claude Code as a pair: research, concept sketches, a playable prototype, then the build, with screenshot checks at every step. Every number on the site comes from real git history, reconciliation reports or eval runs."],
+  ["The blocks", "9,000 of them, drawn on your graphics card. Every scene is a new arrangement of the same blocks, and each block travels in its own turn. Your scroll drives the story."],
+  ["The model", "Attention weights from GPT-2 small, worked out ahead of time for the four questions on the home page. GPT-2 does not run in your browser. Block size and brightness follow the real weight."],
+  ["The experiments", "The training and security scenes are drawn answer by answer from saved results. The code and the results are on GitHub."],
+  ["Work for clients", "The candidate search scene shows one published total, 68 of 100. Which cubes fall is random, and no client data is used."],
+  ["Counted piles", "Project pictures count something real: tests, live turns, test callers or records. The caption says what one block stands for."],
+  ["The road", "One step is one month, from January 2021 to December 2026. A wall covers the months of a job or project. Its height means nothing."],
+  ["The portrait", "Made from two photos: depth was estimated by a model, then each spot became a block. The photos are not on the site."],
+  ["The sound", "Made live in your browser, and off until you turn it on. Each word plays a note from its token number, and scroll speed moves the air."],
+  ["Without 3D", "If your device cannot run the 3D, or you ask for less motion, you get the same story with still pictures or without the travel."],
 ];
 
 export default function Colophon() {
   return (
-    <main className="mx-auto max-w-[820px] px-[var(--gutter)] py-14">
-      <a href="/" className="font-mono text-[12px] text-[var(--amber)] no-underline">← back to the forward pass</a>
-      <h1 className="font-display mt-8 text-[44px] font-bold leading-none tracking-[-0.03em]">How this was built</h1>
-      <p className="mt-4 max-w-[60ch] text-[17px] leading-relaxed text-[var(--text-2)]">
-        Nothing on the main page is a video or a canned animation. Here&apos;s what is actually running.
-      </p>
-      <dl className="mt-10 divide-y divide-[var(--line)] border-y border-[var(--line)]">
-        {rows.map(([k, v]) => (
-          <div key={k} className="grid gap-2 py-5 sm:grid-cols-[220px_1fr]">
-            <dt className="font-mono text-[12.5px] uppercase tracking-[0.12em] text-[var(--amber)]">{k}</dt>
-            <dd className="text-[15.5px] leading-relaxed text-[var(--text-2)]">{v}</dd>
-          </div>
-        ))}
-      </dl>
-      <p className="mt-8 font-mono text-[12.5px] text-[var(--text-3)]">
-        The data export script is <code>scripts/export.py</code> in the repo.
-      </p>
-    </main>
+    <>
+      <SiteHeader />
+      <main className="pg">
+        <h1 className="cs-title">How this site works</h1>
+        <p className="cs-line">What the blocks mean, where the numbers come from, and what is only a picture.</p>
+        <dl className="cs-meta wide">{rows.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+      </main>
+    </>
   );
 }

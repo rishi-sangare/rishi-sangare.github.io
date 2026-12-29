@@ -1,162 +1,88 @@
 import type { Metadata } from "next";
-import { person } from "@/data/content";
+import { SiteHeader } from "@/components/site/SiteHeader";
+import { person } from "@/data/projects";
 
 export const metadata: Metadata = {
-  title: "Rishi Sangare · CV",
-  description: "AI and backend engineer. I build AI products, and the tests that show whether they work.",
+  title: "CV · Rishi Sangare",
+  description: "AI Engineer focused on LLM evaluation, benchmark design and automated graders for AI agents.",
 };
 
-const GH = "https://github.com/rishi-sangare/";
+const GH = "github.com/rishi-sangare/";
+type Entry = { role: string; org: string; when: string; intro?: string; points?: string[] };
 
-type Group = { title?: string; points: string[] };
-type Job = { role: string; org: string; when: string; where: string; intro?: string; groups: Group[] };
-
-const jobs: Job[] = [
+const jobs: Entry[] = [
   {
-    role: "AI / Backend Engineer", org: "LD Technologies", when: "Feb 2025 – Present", where: "Remote",
-    intro: "A small studio building AI products for recruiting companies in Japan and the UK. I own work end to end: client calls, design, build, tests, deploy and monitoring.",
-    groups: [
-      {
-        title: "Candidate-job matching for a large Japanese recruiting platform",
-        points: [
-          "Built the service that reads a job description, asks clarifying questions, searches candidates, scores them with parallel LLM judges and returns a ranked shortlist, in English and Japanese. It is an internal tool with 5,000+ users.",
-          "Found that request filters were removing 68% of the correct answers in the test set. After the fix, true recall@10 was 0.57, not 0.19, on the same outputs.",
-          "Tested an LLM reranker with 48,000 judgements for $2.31. The first result said +30%. I reran it on held-out cases and reported the true gain: +12.9% recall@20.",
-          "Across 72 live scenarios, cut bad clarifying questions from 85% to 0%.",
-        ],
-      },
-      {
-        title: "CV pre-processing (proof of concept, not in production)",
-        points: [
-          "Reads each CV once and turns free text into standard codes, so an English job description can find a Japanese CV. In local tests it needs about 6 LLM calls per CV instead of 36.",
-          "Compared 5 model setups on 22 real CVs, 330 calls for $0.38. The cheapest setup won.",
-        ],
-      },
-      {
-        title: "RefineCV, a B2B product for recruitment agencies",
-        points: [
-          "Only engineer alongside the founder. Built the product that reads CVs in PDF, DOCX and scanned form and produces branded PDFs.",
-          "Fixed an authorization flaw across 63 call sites, and traced random production errors to PDF rendering blocking the event loop.",
-          "Chose its AI assistant by testing 24 models on 61 scenarios.",
-        ],
-      },
-      {
-        title: "Recruiter Copilot, a Chrome extension",
-        points: ["Built version 1 and shipped 11 Chrome Web Store releases to 400+ installs, with 847 automated tests."],
-      },
-      {
-        title: "CRM data migration for a UK recruitment agency",
-        points: ["Sole engineer. Moved 18 GB and 574 tables: 0 missing records, 99.97% exact match."],
-      },
+    role: "AI / Backend Engineer", org: "LD Technologies, Remote", when: "Feb 2025 - Present", intro: "Full-time. AI products for recruiting companies in Japan and the UK.",
+    points: [
+      "LLM candidate matching: built the service for a large Japanese recruiting platform. It reads a job description, asks clarifying questions, retrieves candidates and ranks them with parallel LLM judges, in English and Japanese.",
+      "Retrieval evaluation: found search filters removing 68% of the correct answers from the evaluation set. Corrected recall@10 was 0.57, against a reported 0.19 on the same outputs.",
+      "LLM reranking: evaluated a reranker with 48,000 LLM judgements and validated it on the real search setup, for a measured gain of 12.9% in recall@20.",
+      "Bias testing: ran 540 counterfactual scores, changing only gender, age or nationality. The largest shift was 0.09 on a 0 to 1 scale.",
+      "Document extraction (proof of concept): pipeline that maps CV text to a 28,600-code vocabulary and cuts LLM calls from 36 to about 6 per CV, with human review of LLM output.",
+      "RefineCV, B2B SaaS: only engineer alongside the founder. Built LLM and OCR document parsing, and compared 24 LLMs on 61 multi-turn scenarios (3,162 live turns) for model selection.",
+      "Recruiter Copilot, Chrome extension: built version 1 and shipped 11 releases to 400+ installs, with 847 automated tests.",
+      "Data migration: sole engineer on a SQL Server ETL of 574 tables for a UK recruitment agency, with 0 missing records in the final check.",
     ],
   },
-  {
-    role: "LLM Evaluation Engineer", org: "Freelance", when: "Jan 2026 – Present", where: "Remote",
-    groups: [{
-      points: [
-        "Grade code fixes written by AI coding agents: reproduce the real bug in the open-source Python repository, run the project's own tests, then judge the fix.",
-        "Compare answers from frontier models against rubrics, with a written reason for every grade.",
-      ],
-    }],
-  },
-  {
-    role: "Backend Developer Intern", org: "Paragon Dynamics", when: "May 2024 – Jul 2024", where: "Chennai",
-    groups: [{ points: ["Worked on a visitor-management system for a shipping and logistics company (Angular, Flask, PostgreSQL) and sped up slow database queries."] }],
-  },
-  {
-    role: "Backend and Machine Learning Engineer", org: "Mitwa.ai", when: "Dec 2023 – Apr 2024", where: "Hybrid",
-    groups: [{
-      points: [
-        "Early engineer at an AI wellbeing startup. Built the Node.js, Express and MongoDB backend: login, protected APIs and OpenAI integration.",
-        "With a teammate, fine-tuned Mistral-7B with DPO on 6,000 and 18,000 synthetic preference pairs.",
-      ],
-    }],
-  },
-  {
-    role: "Cyber Security Intern", org: "Thane Police, Cyber Cell", when: "May 2022", where: "Thane",
-    groups: [{ points: ["Supported financial-fraud investigations with call-record analysis."] }],
-  },
+  { role: "LLM Evaluation Engineer (Independent Contractor)", org: "Freelance, Remote", when: "Jan 2026 - Present", points: ["Evaluate AI coding agents on paid projects. Task details are confidential."] },
+  { role: "Backend Developer Intern", org: "Paragon Dynamics, Chennai, India", when: "May 2024 - Jul 2024", points: ["Developed a visitor-management system with Angular, Flask and PostgreSQL, and optimized slow database queries."] },
+  { role: "Backend and Machine Learning Engineer", org: "Mitwa.ai, Hybrid", when: "Dec 2023 - Apr 2024", points: ["Built the Node.js and MongoDB backend for an AI wellbeing startup. With a teammate, fine-tuned Mistral-7B with DPO and published the models on Hugging Face."] },
+  { role: "Cyber Security Intern", org: "Thane Police, Cyber Cell, Thane, India", when: "May 2022", points: ["Supported financial-fraud investigations with call-record analysis."] },
 ];
 
-const projects = [
-  { repo: "boltex-release-gate", text: "Release tests for Boltex, a desktop AI app I don't work for, on macOS, Windows and Linux. 13 releases checked, 7 issues reported with steps and evidence." },
-  { repo: "codeant-fixbench", text: "Grades AI security fixes by replaying the real exploit. A 7B model blocked 22 of 28. 4 fixes from a smaller model passed the scanner while the exploit still worked." },
-  { repo: "collector-replay", text: "Voice agent for debt collection, tested by 25 scripted callers who interrupt, go silent and dispute. The build fails when a compliance rule is broken." },
-  { repo: "text2buy-agent-evals", text: "SMS shopping agent graded on 30 scripted conversations. A prompt injection bought a $33 shirt in the first run, so the check for a clear yes moved into code." },
-  { repo: "evaboot-sdr-agent", text: "Sales email agent that checks every claim it writes against the lead's record. Includes an MCP server." },
-  { repo: "frontdesk-ledger", text: "AI receptionist on a real US phone number, test calls only. A separate checker compares what the caller was told with what was stored." },
-  { repo: "label-noise-lora", text: "18 LoRA fine-tunes on how wrong labels hurt a small model." },
+const projects: { name: string; what: string; repo?: string; points: string[] }[] = [
+  { name: "codeant-fixbench", repo: "codeant-fixbench", what: "benchmark for AI security-fix agents (Python, Node.js, GitHub Actions)", points: ["Designed a benchmark of 28 seeded vulnerabilities in 16 categories. The grader replays a working exploit after every AI-generated fix.", "Validated the grader with a no-op control (0 of 28) and reference solutions (28 of 28). A 7B model blocked 22 of 28 exploits.", "Exposed 5 false passes that a scanner-only grader would have counted as fixed."] },
+  { name: "desktop-agent-tasks", repo: "desktop-agent-tasks", what: "finance task and verifier for computer-use agents (Python, pytest)", points: ["Built an OSWorld-style travel-claim environment with spreadsheets, a card statement and emails, plus a deterministic verifier.", "Wrote 25 tests for the verifier: correct answers in other formats pass, and 14 near-miss answers fail with the exact reason."] },
+  { name: "label-noise-lora", repo: "label-noise-lora", what: "LoRA fine-tuning study on label noise (Python, MLX, Qwen2.5)", points: ["Ran 18 LoRA fine-tunes across 6 data conditions and 3 seeds, with a size-matched control and 500 held-out examples.", "Measured accuracy falling from 87.9% to 81.1% at 40% label noise. An LLM judge filter caught 92% of wrong labels but gave no accuracy gain."] },
+  { name: "mle-tasks", what: "machine learning engineering tasks for coding agents (Python, private)", points: ["Built six tasks, each with a hidden grader, a reference solution and planted wrong answers that the grader must reject."] },
+  { name: "Front Desk Ledger", repo: "frontdesk-ledger", what: "voice AI agent with automated verification, demo (Python, Retell, n8n, PostgreSQL)", points: ["Built a verifier that compares what the agent told each caller with the database, then repairs the record or escalates to a person."] },
 ];
 
 const skills = [
-  ["Languages", "Python, TypeScript, JavaScript, SQL"],
-  ["AI", "LLM evaluation, automated graders, LLM-as-judge, bias testing, RAG, reranking, tool calling, MCP, LoRA and DPO fine-tuning"],
-  ["Backend and data", "FastAPI, Pydantic, Node.js, PostgreSQL, Supabase, pgvector, Elasticsearch, webhooks, ETL"],
-  ["Frontend", "React, Next.js, Chrome extensions"],
-  ["Testing and delivery", "pytest, Vitest, Playwright, GitHub Actions, Docker, AWS Lambda, AWS CDK, Cloudflare"],
-  ["Automation and voice", "n8n, Make.com, Twilio, Retell, Vapi"],
+  "Python, TypeScript, JavaScript, SQL",
+  "LLM evaluation, AI agent evaluation, benchmark design, automated graders, verifiers, LLM-as-judge, rubric grading, experiment design, bias testing, failure analysis",
+  "Large language models (LLM), AI agents, retrieval-augmented generation (RAG), embeddings, reranking, prompt engineering, tool calling, Model Context Protocol (MCP)",
+  "Fine-tuning, LoRA, DPO, MLX, Hugging Face",
+  "FastAPI, Node.js, React, REST APIs, PostgreSQL, pgvector, Elasticsearch, Supabase, AWS, Docker, CI/CD, GitHub Actions, pytest, Playwright",
 ];
 
 export default function CV() {
   return (
-    <main className="mx-auto max-w-[820px] px-[var(--gutter)] py-14 text-[15px] leading-relaxed text-[var(--text-2)]">
-      <a href="/" className="font-mono text-[12px] text-[var(--amber)] no-underline">← back to the forward pass</a>
-      <header className="mt-8 border-b border-[var(--line)] pb-8">
-        <h1 className="font-display text-[44px] font-bold leading-none tracking-[-0.03em] text-[var(--text)]">{person.name}</h1>
-        <p className="mt-3 text-[18px] text-[var(--text)]">AI / Backend Engineer</p>
-        <p className="mt-1">Mumbai, India · remote · open to contract or full-time work</p>
-        <p className="mt-3 font-mono text-[12.5px]">
-          <a href={`mailto:${person.email}`}>{person.email}</a> · <a href={person.github}>github.com/rishi-sangare</a> · <a href={person.linkedin}>linkedin.com/in/rishi-sangare</a> · <a href={person.caseStudies}>case studies</a>
+    <>
+      <SiteHeader current="/cv/" />
+      <main className="pg cv">
+        <h1 className="cs-title">{person.name}</h1>
+        <p className="cs-line">AI / Backend Engineer. LLM evaluation, benchmarks and automated graders. Python, TypeScript.</p>
+        <p className="cv-contact">
+          <span>Mumbai, India (remote)</span><a href={`mailto:${person.email}`}>{person.email}</a><a href={person.github}>github.com/rishi-sangare</a><a href={person.linkedin}>linkedin.com/in/rishi-sangare</a><a href={person.huggingface}>huggingface.co/Rishi-19</a>
         </p>
-      </header>
-      <section className="mt-8">
-        <h2 className="eyebrow">Summary</h2>
-        <p className="mt-3 text-[var(--text)]">
-          I build AI products, and I build the tests that show whether the AI really works. At LD Technologies I built the candidate-job matching that a large Japanese recruiting platform runs as an internal tool, with 5,000+ users. I use Claude Code every day and check what it writes.
-        </p>
-      </section>
-      <section className="mt-8">
-        <h2 className="eyebrow">Experience</h2>
+        <h2>Summary</h2>
+        <p>AI Engineer focused on LLM evaluation, benchmark design and automated graders for AI agents. Builds LLM applications end to end in Python and TypeScript: retrieval, reranking, LLM-as-judge scoring, tool calling and backend APIs with FastAPI and PostgreSQL. Hands-on with LoRA and DPO fine-tuning, controlled experiments and failure analysis. Works full-time on AI products, from system design to deployment and monitoring.</p>
+        <h2>Skills</h2>
+        {skills.map((s) => <p key={s} className="cv-skill">{s}</p>)}
+        <h2>Experience</h2>
         {jobs.map((j) => (
-          <article key={j.org} className="mt-6">
-            <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-              <h3 className="font-display text-[19px] font-semibold text-[var(--text)]">{j.role} · {j.org}</h3>
-              <span className="font-mono text-[12px] text-[var(--text-3)]">{j.when} · {j.where}</span>
-            </div>
-            {j.intro && <p className="mt-2">{j.intro}</p>}
-            {j.groups.map((g, i) => (
-              <div key={g.title ?? i} className={g.title ? "mt-4" : ""}>
-                {g.title && <h4 className="font-semibold text-[var(--text)]">{g.title}</h4>}
-                <ul className="mt-2 list-disc space-y-1.5 pl-5">{g.points.map((p) => <li key={p}>{p}</li>)}</ul>
-              </div>
-            ))}
+          <article key={j.org}>
+            <h3>{j.role}</h3><p className="cv-org"><span>{j.org}</span><span>{j.when}</span></p>
+            {j.intro && <p>{j.intro}</p>}
+            <ul>{j.points?.map((p) => <li key={p}>{p}</li>)}</ul>
           </article>
         ))}
-      </section>
-      <section className="mt-10">
-        <h2 className="eyebrow">Open source</h2>
-        <p className="mt-3">
-          <a href="https://github.com/keras-team/keras/pull/22407" className="text-[var(--amber)]">Keras pull request #22407</a>, merged March 2026: added numpy.view for the OpenVINO backend and re-enabled 4 skipped tests.
-        </p>
-      </section>
-      <section className="mt-10">
-        <h2 className="eyebrow">Projects</h2>
-        <p className="mt-3">Personal projects, built with Claude Code as my coding agent. Each README shows how the results were measured.</p>
-        <ul className="mt-3 list-disc space-y-1.5 pl-5">
-          {projects.map((p) => <li key={p.repo}><a href={GH + p.repo} className="text-[var(--amber)]">{p.repo}</a>: {p.text}</li>)}
-        </ul>
-      </section>
-      <section className="mt-10">
-        <h2 className="eyebrow">Skills</h2>
-        <dl className="mt-3 space-y-1.5">
-          {skills.map(([k, v]) => <div key={k}><dt className="inline font-semibold text-[var(--text)]">{k}: </dt><dd className="inline">{v}</dd></div>)}
-        </dl>
-      </section>
-      <section className="mt-10">
-        <h2 className="eyebrow">Education</h2>
-        <p className="mt-3">MBA Tech, Computer Engineering (integrated 5-year degree) · NMIMS MPSTME, Mumbai · 2021 – 2026</p>
-        <p className="mt-1">Smart India Hackathon: team lead in 2025 (document search for Kochi Metro Rail), sign language detection in 2024.</p>
-      </section>
-    </main>
+        <h2>Projects</h2>
+        {projects.map((p) => (
+          <article key={p.name}>
+            <h3>{p.name}: <span>{p.what}</span></h3>
+            {p.repo && <p className="cv-org"><a href={`https://${GH}${p.repo}`}>{GH}{p.repo}</a></p>}
+            <ul>{p.points.map((x) => <li key={x}>{x}</li>)}</ul>
+          </article>
+        ))}
+        <h2>Open Source</h2>
+        <p><a href="https://github.com/keras-team/keras/pull/22407">Keras, pull request #22407</a>, merged Mar 2026: implemented numpy.view for the OpenVINO backend and re-enabled 4 skipped tests.</p>
+        <h2>Education</h2>
+        <h3>MBA Tech, Computer Engineering (integrated 5-year degree)</h3>
+        <p className="cv-org"><span>NMIMS, Mukesh Patel School of Technology Management and Engineering, Mumbai, India</span><span>2021 - 2026</span></p>
+        <p>Certificate: Generative AI with Large Language Models, DeepLearning.AI, Jun 2024.</p>
+      </main>
+    </>
   );
 }
