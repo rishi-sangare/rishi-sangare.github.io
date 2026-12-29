@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 };
 
 const GH = person.github + "/";
-type Item = { id: string; title: string; figure: FigureName; alt: string; tested: string; result: string; limit: string; href?: string };
+type Item = { id: string; title: string; figure: FigureName; alt: string; tested: string; result: string; limit: string; href?: string; paper?: string };
 
 const items: Item[] = [
   {
@@ -21,7 +21,7 @@ const items: Item[] = [
     limit: "One task, and not yet run through the desktop screen. Three Claude models solved it with plain file access, so the reasoning alone is not hard for them.",
   },
   {
-    id: "label-noise", title: "Can an AI clean bad training labels?", figure: "noise", alt: "9,000 test answers from 18 training runs, with the wrong ones in orange.", href: GH + "label-noise-lora",
+    id: "label-noise", title: "Can an AI clean bad training labels?", figure: "noise", alt: "9,000 test answers from 18 training runs, with the wrong ones in orange.", href: GH + "label-noise-lora", paper: "/research/llm-judge-label-filter/",
     tested: "18 LoRA fine-tunes of a 0.5B model on news articles: six kinds of training data, three runs each, 500 test answers a run. Only the labels change.",
     result: "Clean labels gave 87.9%. With 40% wrong it was 81.1%. After a 3B model filtered the wrong ones out it was 79.3%, so the filter did not help. It caught 92% of the wrong labels but also dropped 367 right ones, and left very few science articles.",
     limit: "One small model and one easy task. Gaps under about 3 points are not reliable with three runs.",
@@ -40,7 +40,7 @@ export default function Research() {
       <SiteHeader current="/research/" />
       <main className="pg">
         <h1 className="cs-title">I build graders, then try to break them</h1>
-        <p className="cs-line">An AI gives an answer, and something has to decide if it is right. I study how that decision goes wrong. These are my own experiments, not published papers.</p>
+        <p className="cs-line">An AI gives an answer, and something has to decide if it is right. I study how that decision goes wrong. These are my own experiments. One is written up as a technical report.</p>
         {items.map((it) => (
           <article key={it.id} id={it.id} className="rs">
             <h2>{it.title}</h2>
@@ -50,7 +50,7 @@ export default function Research() {
               <div><dt>What happened</dt><dd>{it.result}</dd></div>
               <div><dt>What it does not show</dt><dd>{it.limit}</dd></div>
             </dl>
-            {it.href && <div className="st-links left"><a href={it.href}>See the code and the results</a></div>}
+            {it.href && <div className="st-links left">{it.paper && <a href={it.paper}>Read the report</a>}<a href={it.href}>See the code and the results</a></div>}
           </article>
         ))}
         <section className="rs">
