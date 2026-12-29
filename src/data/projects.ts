@@ -22,14 +22,14 @@ export type Project = {
 export const projects: Project[] = [
   {
     slug: "matching",
-    figure: { name: "recall", alt: "100 cubes. 68 lie flat in orange: the right answers the test had removed by mistake." },
+    figure: { name: "matching", alt: "A pile of 4,800 blocks. Each block is 10 of about 48,000 AI judgements used to test the ranking." },
     title: "LLM matching for a Japanese recruiting platform",
     org: "LD Technologies · for a large Japanese recruiting platform",
     role: "Built the matching workflow end to end (a teammate owned the CV parser)",
     when: "Oct 2025 – now",
     line: "Recruiters type a job description and get a ranked shortlist with reasons, in English and Japanese, fast enough to use live.",
     numbers: [
-      { v: "0.57", l: "true recall@10. The faulty test set said 0.19" },
+      { v: "48,000", l: "AI judgements to test the ranking" },
       { v: "85% → 0%", l: "broken clarifying questions" },
       { v: "16/16 → 0/16", l: "Japanese sessions with English answer options" },
       { v: "+12.9%", l: "recall@20 from a reranker, on unseen searches" },
@@ -45,7 +45,7 @@ export const projects: Project[] = [
         "Reliability: a primary and fallback LLM provider chain hardened against malformed JSON, which removed a whole class of \"all evaluations failed\" 500/503 errors. A 4-agent robustness audit found 8 issues; all were fixed.",
       ] },
       { h: "The measurement work", items: [
-        "Request filters were silently deleting 68% of the \"ideal\" answers in the golden set. I rebuilt it to respect the filters. On the same outputs, the true recall@10 was 0.57, not 0.19.",
+        "I built the test sets and automated checks that measure search and ranking quality, in English and Japanese.",
         "Clarifying questions were often degenerate: 85% → 0%. Visa over-triggering 90% → 0%. Options per question 3.3 → 5.9. Verified on 72 live scenarios.",
         "Elasticsearch boost tuning gained 6.8 points on train and under 1 on holdout. It didn't generalize, so I said so: retrieval depth was the real lever.",
         "An open-source reranker scored recall@20 0.153 against the paid one's 0.536, so I recommended not switching yet.",

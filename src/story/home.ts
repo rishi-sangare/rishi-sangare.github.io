@@ -11,7 +11,7 @@ export const startHome = (root: HTMLElement) => {
     let q = 0, sel: [number, number] = [4, 11], grow = 1, want = -1, phone = false, hov: [number, number] | null = null, hovKey = "", pose = 0, poseTo = 0, poseAt = 0, s = 0;
     const plan: L.Layout[] = [];
     const put = (k: number, d: L.Draw) => { plan[k] = d(blocks.sheet(k), phone); stage.labels(k, plan[k].labels); };
-    const work: Record<string, L.Draw> = { recall: L.recall, noise: L.noise, fixes: L.fixes, more: L.others, rishi: L.portrait(0) };
+    const work: Record<string, L.Draw> = { matching: L.matching, noise: L.noise, fixes: L.fixes, more: L.others, rishi: L.portrait(0) };
 
     const headText = () => { const [h, p] = L.describe(q, ...sel); c.text(HEAD, h, `Layer ${sel[0] + 1}, head ${sel[1] + 1}. ${p} But nothing here says if the final answer is right. Testing that is my work.`); };
     const wallText = () => c.text(WALL, `${(144 * U.uTri.value).toLocaleString("en")} numbers for one question`, `These are GPT-2's real attention weights. ${phone ? "Tap a head to open it." : "Point at a head to read it. Click to open it."}`);

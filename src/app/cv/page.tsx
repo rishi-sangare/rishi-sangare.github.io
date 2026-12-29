@@ -15,7 +15,7 @@ const jobs: Entry[] = [
     role: "AI / Backend Engineer", org: "LD Technologies, Remote", when: "Feb 2025 - Present", intro: "Full-time. AI products for recruiting companies in Japan and the UK.",
     points: [
       "LLM candidate matching: built the service for a large Japanese recruiting platform. It reads a job description, asks clarifying questions, retrieves candidates and ranks them with parallel LLM judges, in English and Japanese.",
-      "Retrieval evaluation: found search filters removing 68% of the correct answers from the evaluation set. Corrected recall@10 was 0.57, against a reported 0.19 on the same outputs.",
+      "Search evaluation: built the test sets and automated checks that measure search and ranking quality, in English and Japanese.",
       "LLM reranking: evaluated a reranker with 48,000 LLM judgements and validated it on the real search setup, for a measured gain of 12.9% in recall@20.",
       "Bias testing: ran 540 counterfactual scores, changing only gender, age or nationality. The largest shift was 0.09 on a 0 to 1 scale.",
       "Document extraction (proof of concept): pipeline that maps CV text to a 28,600-code vocabulary and cuts LLM calls from 36 to about 6 per CV, with human review of LLM output.",

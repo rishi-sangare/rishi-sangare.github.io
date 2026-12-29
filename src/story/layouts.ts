@@ -75,16 +75,6 @@ export function describe(q: number, l: number, h: number): [string, string] {
 }
 
 // ───────────── the work ─────────────
-/** 100 cubes, 68 of them removed from the test by its own filters. A picture of the total, not of client data. */
-export const recall: Draw = (s, phone) => {
-  const cols = phone ? 10 : 20, rows = 100 / cols, pt = .46, rank = [...Array(100).keys()].sort((a, b) => hash(a + 3.3) - hash(b + 3.3)); let n = 0;
-  for (let c = 0; c < 100; c++) {
-    const lost = rank.indexOf(c) < 68, x = (c % cols - (cols - 1) / 2) * pt, y = ((rows - 1) / 2 - Math.floor(c / cols)) * pt, d = lost ? .012 : .13;
-    for (let g = 0; g < 90; g++) s.set(n++, x + (g % 5 - 2) * .074, y + (Math.floor(g / 5) % 6 - 2.5) * .0617, Math.floor(g / 30) * d, .072, .06, d, lost ? -.42 : .92, (c % cols) / cols * .7 + (lost ? .3 : 0));
-  }
-  s.spare(n);
-  return { fit: phone ? [5.4, 5.2] : [10.4, 3.9], rx: -.62, ry: .12, labels: [{ html: "one cube is 1% of the right answers<br>orange was removed by mistake", p: [0, -(rows / 2) * pt - .45, .2] }] };
-};
 /** label-noise-lora: 6 kinds of training data, 3 runs each, 500 test answers a run. */
 export const noise: Draw = (s, phone) => {
   const sets: [keyof typeof results.noise, string, string, string][] = [
@@ -132,6 +122,8 @@ export const others: Draw = (s, phone) => {
     ["Front Desk Ledger", "157 tests", 157, 7, GH + "frontdesk-ledger", .85, -2, -1.9], ["Collector Replay", "25 test callers", 25, 5, GH + "collector-replay", 2.45, 0, -1.9], ["Travel claim task", "25 checker tests", 25, 5, "/research/#travel-claim", 4.05, 2, -1.9]];
   return piles(P.map(([name, what, n, side, href, x, px, py], i) => ({ n, side, x: phone ? px : x, y: phone ? py : 0, html: link(href, name, what), drop: phone ? (i < 2 ? 1.95 : 1.1) : 1.5 })), phone ? [6.2, 7.2] : [10.8, 3.9])(s, phone);
 };
+/** The ranking test for the matching service: about 48,000 LLM judgements, ten to a block. */
+export const matching = piles([{ n: 4800, side: 26, x: 0, y: 0, html: "one block is 10 of about 48,000 AI judgements" }], [5.4, 3.7]);
 export const refinecv = piles([{ n: 3162, side: 18, x: 0, y: 0, html: "3,162 live turns, one block each" }], [4.6, 3.1]);
 export const copilot = piles([{ n: 847, side: 11, x: 0, y: 0, html: "847 tests, one block each" }], [3.4, 2.2]);
 export const migration = piles([{ n: 2535, side: 26, x: 0, y: 0, html: "one block is 100 of the 253,541 activities" }], [5.4, 3.5]);

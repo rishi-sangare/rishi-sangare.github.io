@@ -56,7 +56,6 @@ export default function Research() {
         <section className="rs">
           <h2>The same habit at work</h2>
           <ul>
-            <li>A search system looked poor, with a recall@10 of 0.19. The test set was faulty. On the same outputs the true figure was 0.57. <a href="/work/matching/">Read about the search</a></li>
             <li>My own reranker test showed a gain of 30%. That looked too good, so I checked it on unseen searches and reported 12.9%. <a href="/work/evals/">Read how I checked it</a></li>
           </ul>
         </section>

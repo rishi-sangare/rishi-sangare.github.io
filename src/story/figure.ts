@@ -3,8 +3,8 @@ import * as L from "./layouts";
 import { createStage } from "./stage";
 import { damp } from "./runtime";
 
-export type FigureName = "recall" | "noise" | "fixes" | "checker" | "gain" | "refinecv" | "copilot" | "migration" | "mitwa" | "frontdesk" | "collector";
-const draws: Record<FigureName, L.Draw> = { recall: L.recall, noise: L.noise, fixes: L.fixes, checker: L.checker, gain: L.gain, refinecv: L.refinecv, copilot: L.copilot, migration: L.migration, mitwa: L.mitwa, frontdesk: L.frontdesk, collector: L.collector };
+export type FigureName = "matching" | "noise" | "fixes" | "checker" | "gain" | "refinecv" | "copilot" | "migration" | "mitwa" | "frontdesk" | "collector";
+const draws: Record<FigureName, L.Draw> = { matching: L.matching, noise: L.noise, fixes: L.fixes, checker: L.checker, gain: L.gain, refinecv: L.refinecv, copilot: L.copilot, migration: L.migration, mitwa: L.mitwa, frontdesk: L.frontdesk, collector: L.collector };
 
 export function startFigure(root: HTMLElement, name: FigureName) {
   const draw = draws[name];

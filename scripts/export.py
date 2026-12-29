@@ -61,7 +61,7 @@ DOCS = [
     ("migration", "Found a platform concurrency bug that created invisible ghost rows during parallel loads, and re-architected the loader."),
     ("migration", "Reconciliation: 99.97% content-exact after restoring 49,725 activities and re-linking 1,901 hiring managers."),
     ("retrieval", "Elasticsearch candidate and job search with wage, language, age and company filters for a Japanese recruiting database."),
-    ("retrieval", "Rebuilt a filter-aware golden set: recall@10 went from 0.19 to 0.57 on identical model outputs."),
+    ("retrieval", "Built the test sets and automated checks that measure search and ranking quality."),
     ("retrieval", "Hybrid search with BM25 and vectors on AWS OpenSearch, built with FastAPI and AWS CDK."),
     ("attention", "Three-turn interactive LLM pre-screening: clarifying questions, deal-breaker classification, retrieval, parallel LLM judges and HMAC-signed webhooks."),
     ("attention", "Cut degenerate clarifying questions from 85% to 0% and stopped English leaking into Japanese sessions."),
