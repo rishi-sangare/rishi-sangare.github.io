@@ -3,6 +3,18 @@ export type Paper = { slug: string; title: string; date: string; dateLong: strin
 // Newest first. Brackets hold 95% intervals.
 export const papers: Paper[] = [
   {
+    "slug": "new-query-operator-frames",
+    "title": "Forty Examples of a New Query Operator, in One Frame or in Four: A Small Test with a 1.5B Model",
+    "date": "2026-12-30",
+    "dateLong": "30 December 2026",
+    "pdf": "Sangare-2026-New-Query-Operator.pdf",
+    "pages": 8,
+    "code": "https://github.com/rishi-sangare/short-reports/tree/main/query-shapes",
+    "question": "A small model must learn a new search operator from 40 examples. Should they all have the same form, or several?",
+    "result": "Several forms did better here, but it is not firm. On query forms never seen in training, the model got 23.7% right with four forms and 12.4% with one, a gain of 11.3 points [2.4, 20.2]. One of the three operators was barely learned either way, and a bigger model that was not tuned got 37.8%.",
+    "abstract": "When the tuning data for a small model leave out an operator of a query language, should added examples share one query template, here called a frame, or cover several? I tuned Qwen2.5-Coder-1.5B-Instruct to turn English requests into Zoekt code search queries, left out three operators, then added 40 examples of each, spread over four frames or all in one, with eight training runs per arm. The system prompt described the operators in every run. On 270 requests in nine frames that neither arm had seen, 23.7% of queries were fully right with spread examples and 12.4% with one frame, a difference of 11.3 points (95% interval 2.4 to 20.2). By the rule fixed in advance, spreading helped for this model, language and operators, but the gain may be small. The result is not firm: in two of eight paired runs one frame did better, and a second test, outside the rule, gives p = 0.0625. One operator, or, stayed near zero in both arms (difference 2.6 points, −1.5 to 6.8). Even the better arm was wrong on about three of four queries. In one run, a 7B model that was not tuned, and that had also written the requests, got 37.8% with 8 examples in its prompt. The study does not show that variety is the cause."
+  },
+  {
     "slug": "patches-exploit-replay",
     "title": "After the Exploit Stops Working: Variants and Endpoint Tests on Small-Model Patches for 27 Seeded Flaws",
     "date": "2026-12-30",
