@@ -1,0 +1,29 @@
+export type Paper = { slug: string; title: string; date: string; dateLong: string; pdf: string; pages: number; code: string; question: string; result: string; abstract: string };
+
+// Newest first. Brackets hold 95% intervals.
+export const papers: Paper[] = [
+  {
+    "slug": "file-names-in-issues",
+    "title": "File Names in Issues and BM25 File Search: Comparing Groups of Issues and Deleting the Name",
+    "date": "2026-12-30",
+    "dateLong": "30 December 2026",
+    "pdf": "Sangare-2026-File-Names-Issue-Localization.pdf",
+    "pages": 8,
+    "code": "https://github.com/rishi-sangare/short-reports/tree/main/leaky-localization",
+    "question": "How much does a file name in a bug report help a search tool?",
+    "result": "Deleting the name lowered the success of BM25 by 1.1 points [−1.1, 3.4]. The one planned test did not show that the two usual ways of measuring its worth differ.",
+    "abstract": "Some issues name the file that must be changed. How much does that name help a search tool? One can compare issues that name the file with issues that do not (the gap), or delete the name and search the same issue again (the effect). Mills et al. argued in 2020 that the first way mixes in other differences between the issues. I report both numbers for BM25 file search, with a plan fixed before the main run. A search is a hit if all changed files are in the top five. On 552 Loc-Bench issues the gap was 11.7 points [−0.1, 23.6] and the effect 1.1 points [−1.1, 3.4], with 95% intervals in brackets. With the token rule as written in the plan, the effect could be up to 4.5 points. The one planned test asks whether gap minus effect is zero. It was 10.6 points [−1.0, 22.3], so it was not shown that the two methods differ. This difference compares two groups of issues and does not measure what the name does. Some secondary intervals read differently: a bootstrap over issues excludes zero, but it speaks only for the issues of these repositories. On SWE-bench Verified (secondary, no test) the difference was 15.5 points [−2.7, 33.7] for BM25, −0.7 [−7.8, 6.4] for dense search and 9.3 [2.1, 16.6] for a hybrid. The effect covers the name and path only, not copied code or symbols."
+  },
+  {
+    "slug": "llm-agreement-filter",
+    "title": "Article Selection by an LLM Agreement Filter: A Matched Comparison on AG News",
+    "date": "2026-12-30",
+    "dateLong": "30 December 2026",
+    "pdf": "Sangare-2026-LLM-Agreement-Filter-Costs.pdf",
+    "pages": 7,
+    "code": "https://github.com/rishi-sangare/short-reports/tree/main/noise-balance",
+    "question": "Can a filter hurt training when every label it keeps is right?",
+    "result": "In one setup, yes. A small model trained on articles that a weak judge agreed with scored 2.9 points lower [1.3, 4.4] than one trained on random articles of the same classes.",
+    "abstract": "An agreement filter keeps a training example only when a judge model, which does not see the given label, gives the same label. Can this hurt training even when no wrong label is left? I tested one case on AG News with 40% artificial label noise, one 3B judge and one 0.5B student model. The judge agreed with the dataset on 70% of the training articles, but on only 28% of those in Sci/Tech. In each of 15 blocks I trained the student on two correctly labelled sets with the same size and the same skewed class counts. One held only articles whose label the judge returns, the other random articles of each class. The random set scored 2.9 accuracy points higher [1.3, 4.4] (brackets hold 95% paired t intervals over blocks). In an exploratory split, the difference was +15.5 points [10.7, 20.4] on the 309 test articles whose label the judge does not return, and −2.8 [−3.7, −1.9] on the other 691. The test labels follow AG News, which favours the random set. So in this setup, filtering with a judge whose class boundary differs from that of the label source cost accuracy on labels from that source. This does not show that filters remove hard or varied examples."
+  }
+];

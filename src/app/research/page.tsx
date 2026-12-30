@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { BlockFigure } from "@/components/site/BlockFigure";
 import { SiteHeader } from "@/components/site/SiteHeader";
+import { papers } from "@/data/papers";
 import { person } from "@/data/projects";
 import type { FigureName } from "@/story/figure";
 
@@ -40,7 +41,15 @@ export default function Research() {
       <SiteHeader current="/research/" />
       <main className="pg">
         <h1 className="cs-title">I build graders, then try to break them</h1>
-        <p className="cs-line">An AI gives an answer, and something has to decide if it is right. I study how that decision goes wrong. These are my own experiments. One is written up as a technical report.</p>
+        <p className="cs-line">An AI gives an answer, and something has to decide if it is right. I study how that decision goes wrong. These are my own experiments. The newest ones are short technical reports with a plan fixed before the run.</p>
+        <section className="rs">
+          <h2>Technical reports</h2>
+          <ul>
+            {papers.map((p) => <li key={p.slug}><a href={`/research/${p.slug}/`}>{p.question}</a> {p.result}</li>)}
+            <li><a href="/research/llm-judge-label-filter/">Does an AI judge fix wrong training labels?</a> In a small test it did not. It removed 92% of the wrong labels, and the trained model did not get better.</li>
+          </ul>
+          <p>Brackets hold 95% intervals.</p>
+        </section>
         {items.map((it) => (
           <article key={it.id} id={it.id} className="rs">
             <h2>{it.title}</h2>
