@@ -3,6 +3,18 @@ export type Paper = { slug: string; title: string; date: string; dateLong: strin
 // Newest first. Brackets hold 95% intervals.
 export const papers: Paper[] = [
   {
+    "slug": "escalation-rate-hidden-kinds",
+    "title": "Escalation Rate on Request Kinds Hidden from Training: A Ten-Kind Test in Code Search",
+    "date": "2026-12-30",
+    "dateLong": "30 December 2026",
+    "pdf": "Sangare-2026-Escalation-Rate-Hidden-Kinds.pdf",
+    "pages": 8,
+    "code": "https://github.com/rishi-sangare/short-reports/tree/main/cascade-shift",
+    "question": "What does a small model do with a kind of request it never saw in training?",
+    "result": "In a code search test with ten kinds, it passed 47.9 points more of them to a bigger model than when it had trained on them [26.3, 69.4]. But one kind kept its usual rate while all 100 answers were wrong.",
+    "abstract": "A small language model can pass the requests it is least sure of to a bigger one. How many does it pass on when a kind of request was missing from its training? I fine-tuned a 1.5B model on synthetic code-search requests of ten kinds. Ten models each had one kind left out of training and of the data that set the cut-off, though the prompt still named its syntax. Each cut-off was set so that 20% of validation requests were passed on. I then compared the same requests under models with and without their kind in training. In this task, hiding a kind raised its escalation rate by 47.9 points on average (95% t interval over kinds 26.3 to 69.4), from 0.0 to 85.5 points depending on the kind. The comparison and the test were fixed before the run. The mean rise stayed above zero in all planned variations of the comparison. In counts made after the run, 16 of 949 answers on hidden kinds were right, which here means the same files with every needed filter (171 found the same files), and 299 of the wrong ones were not passed on. One kind escalated 8% when hidden and 8% on average when seen, although none of its 100 answers was right when it was hidden. This is one narrow task with hand-chosen kinds, synthetic requests, one small model and one training seed, so the average is no forecast for other settings."
+  },
+  {
     "slug": "file-names-in-issues",
     "title": "File Names in Issues and BM25 File Search: Comparing Groups of Issues and Deleting the Name",
     "date": "2026-12-30",
