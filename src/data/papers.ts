@@ -3,6 +3,18 @@ export type Paper = { slug: string; title: string; date: string; dateLong: strin
 // Newest first. Brackets hold 95% intervals.
 export const papers: Paper[] = [
   {
+    "slug": "patches-exploit-replay",
+    "title": "After the Exploit Stops Working: Variants and Endpoint Tests on Small-Model Patches for 27 Seeded Flaws",
+    "date": "2026-12-30",
+    "dateLong": "30 December 2026",
+    "pdf": "Sangare-2026-Patches-Exploit-Replay.pdf",
+    "pages": 9,
+    "code": "https://github.com/rishi-sangare/short-reports/tree/main/fixbench",
+    "question": "When a security patch stops the original exploit, is the flaw closed, and does the page still work?",
+    "result": "Often not both, on this toy shop with four small local models. Of 386 patches that stopped the exploit, 39 still fell to a changed attack (mean per flaw 9.7% [2.8, 18.9]). Another 116 blocked the attacks tried but failed a test of normal use (35.7% [24.1, 48.2]). Three flaws give 29 of the 39.",
+    "abstract": "When a security patch stops the original exploit, is the flaw closed, and does the endpoint still work? I looked at this on a small, artificial case. Four small local language models patched 27 flaws planted in one toy web shop. Of 540 patches, 386 stopped the original exploit. Scripts then sent 2 to 4 changed forms of each attack and ran 1 to 3 tests of normal use per flaw. An AI assistant wrote these tests before the run, after reading a list of older failures on the same app. On average per flaw, 9.7% of the accepted patches were still exploitable (95% interval 2.8 to 18.9; 39 patches), and 35.7% blocked the attacks that were tried but failed a test of normal use (24.1 to 48.2; 116 patches). The intervals treat the flaws as a random draw, which they are not, and the upper limit of the first is probably too low. Three flaws give 29 of the 39, and 9 of the 39 fail only because of folders that the study planted. More than half of the 116 come from seven flaws, mostly through percent-encoded text, a guessed database column or a missing import. With these set aside after the run, the second share is 17.7% to 23.3%, depending on how. The plan was written before the run and asked for estimates, not a significance test. Earlier work already shows both effects. This study says nothing about real applications or larger models, and it does not rank the four models."
+  },
+  {
     "slug": "prompt-edits-merge-gate",
     "title": "Prompt Edits Meant to Keep the Meaning, and a Merge Gate: A Test on One Toy Shop Agent",
     "date": "2026-12-30",
