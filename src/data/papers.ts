@@ -3,6 +3,18 @@ export type Paper = { slug: string; title: string; date: string; dateLong: strin
 // Newest first. Brackets hold 95% intervals.
 export const papers: Paper[] = [
   {
+    "slug": "prompt-edits-merge-gate",
+    "title": "Prompt Edits Meant to Keep the Meaning, and a Merge Gate: A Test on One Toy Shop Agent",
+    "date": "2026-12-30",
+    "dateLong": "30 December 2026",
+    "pdf": "Sangare-2026-Prompt-Edits-Merge-Gate.pdf",
+    "pages": 8,
+    "code": "https://github.com/rishi-sangare/short-reports/tree/main/flaky-gate",
+    "question": "If an agent gives the same results every time you rerun it, is a small prompt edit safe to merge?",
+    "result": "Not on this toy agent. At temperature 0 a repeat check gave identical text, yet a gate that blocks on any drop stopped 7 of 12 edits meant to keep the meaning [32%, 81%]. At temperature 0.7, chance between reruns moved results about five times as much as the edits did.",
+    "abstract": "To set a merge gate for a language-model agent, a team can rerun the unchanged agent to see how far results move by chance. How much do prompt edits meant to keep the meaning add? I tested 12 such edits of one toy shop agent on 100 scripted conversations, under a plan fixed before the main run. Two runs disagree on a conversation if one passes and the other fails. On Qwen2.5-7B at temperature 0.7, edits added 1.14 points of disagreement on top of 5.59 points from reruns (ratio 0.20, 95% interval 0.00 to 0.50; p = 0.002). So the edits added something, but reruns moved results about five times as much. How much the edits add is not settled: the 95% interval is 0.01 to 2.60, and a second way to compute it includes zero. This part mostly repeats earlier work. In exploratory runs at temperature 0, one repeat on 25 conversations per model gave identical text. Yet a gate that blocks on any drop blocked 7 of 12 edits on 7B (95% interval 32 to 81%) and 4 of 12 on 3B (14 to 61%). A paired test blocked 1 and 2. On 7B at temperature 0, two of four planted regressions had a larger net loss than every edit; one of them was already known to do damage. This does not show that the edits are harmless, or how other agents behave."
+  },
+  {
     "slug": "escalation-rate-hidden-kinds",
     "title": "Escalation Rate on Request Kinds Hidden from Training: A Ten-Kind Test in Code Search",
     "date": "2026-12-30",
