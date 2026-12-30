@@ -1,10 +1,17 @@
 import type { Metadata, Viewport } from "next";
-import { Newsreader, Geist, Geist_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
-const newsreader = Newsreader({ subsets: ["latin"], variable: "--font-newsreader", weight: ["300", "400"], style: ["normal", "italic"] });
-const geist = Geist({ subsets: ["latin"], variable: "--font-geist" });
-const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono", weight: ["400", "500"] });
+// The font files are in the project, so the build does not depend on Google Fonts.
+const newsreader = localFont({
+  src: [
+    { path: "../fonts/newsreader-latin.woff2", weight: "300 400", style: "normal" },
+    { path: "../fonts/newsreader-italic-latin.woff2", weight: "300 400", style: "italic" },
+  ],
+  variable: "--font-newsreader", adjustFontFallback: "Times New Roman",
+});
+const geist = localFont({ src: "../fonts/geist-latin.woff2", weight: "100 900", variable: "--font-geist", adjustFontFallback: "Arial" });
+const geistMono = localFont({ src: "../fonts/geist-mono-latin.woff2", weight: "400 500", variable: "--font-geist-mono", adjustFontFallback: false, fallback: ["monospace"] });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://rishi-sangare.github.io"),
